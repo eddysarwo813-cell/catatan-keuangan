@@ -105,24 +105,32 @@ input:focus{border-color:#0a9d63;box-shadow:0 0 0 4px #0a9d6322}
 .minggu{color:#e11d48}
 #detailTanggal{animation:naikSheet2 .4s cubic-bezier(.34,1.3,.64,1)}
 @keyframes naikSheet2{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-#overlay{position:fixed;inset:0;background:#022c1c99;backdrop-filter:blur(3px);z-index:80;display:none;align-items:flex-end;justify-content:center}
+#overlay{position:fixed;inset:0;background:#022c1c99;backdrop-filter:blur(3px);z-index:80;display:none;align-items:flex-end;justify-content:center;--warna:#0a9d63;--warnaMuda:#dcf5e7}
 #overlay.buka{display:flex;animation:fadeIn .25s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.sheet{background:#fff;width:100%;max-width:480px;border-radius:30px 30px 0 0;padding:14px 24px 34px;animation:naikSheet .45s cubic-bezier(.34,1.4,.64,1)}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:30px 30px 0 0;padding:14px 24px 30px;animation:naikSheet .45s cubic-bezier(.34,1.4,.64,1);max-height:94vh;overflow-y:auto}
 @keyframes naikSheet{from{transform:translateY(110%)}to{transform:none}}
-.garis{width:46px;height:5px;background:#dfe7e2;border-radius:99px;margin:0 auto 20px}
-.sheetHead{display:flex;align-items:center;gap:15px;margin-bottom:22px}
+.garis{width:46px;height:5px;background:#dfe7e2;border-radius:99px;margin:0 auto 18px}
+.sheetHead{display:flex;align-items:center;gap:15px;margin-bottom:8px}
 .sheetIkon{width:70px;height:70px;border-radius:22px;display:grid;place-items:center;font-size:37px;animation:lompat .6s cubic-bezier(.34,1.8,.64,1)}
 @keyframes lompat{0%{transform:scale(.4) rotate(-14deg)}60%{transform:scale(1.15) rotate(5deg)}100%{transform:none}}
-.sheetHead h3{margin:0;font-size:24px;color:#045c3a}.sheetHead p{margin:3px 0 0;color:#93a198;font-size:14px}
-.label{font-size:13px;font-weight:800;color:#718078;letter-spacing:.5px;margin-bottom:8px}
-.nominalBox{display:flex;align-items:center;background:#f2f8f4;border:2px solid #d9ecdf;border-radius:18px;padding:4px 18px;margin-bottom:18px;transition:.2s}
-.nominalBox:focus-within{border-color:#0a9d63;box-shadow:0 0 0 4px #0a9d6322;background:#fff}
-.nominalBox span{font-size:24px;font-weight:900;color:#045c3a}
-.nominalBox input{border:0;background:transparent;font-size:32px;font-weight:900;color:#16211b;margin:0;padding:13px 8px;box-shadow:none!important}
-.sheetBtn{display:flex;gap:12px;margin-top:6px}
-.batal{flex:1;padding:16px;border:0;border-radius:16px;background:#eef3f0;color:#5b6b62;font-weight:900;font-size:16px;transition:transform .15s}
-.batal:active{transform:scale(.95)}.sheetBtn .simpan{flex:2}
+.sheetHead h3{margin:0;font-size:24px;color:var(--warna);transition:color .3s}.sheetHead p{margin:3px 0 0;color:#93a198;font-size:14px}
+.nominalGedhe{text-align:center;font-size:46px;font-weight:900;color:var(--warna);margin:10px 0 18px;letter-spacing:-1px;transition:color .3s}
+.nominalGedhe.pop{animation:pop .22s cubic-bezier(.34,1.8,.64,1)}
+@keyframes pop{40%{transform:scale(1.09)}}
+.nominalGedhe small{font-size:24px;opacity:.55}
+#sheetKet{border-color:var(--warnaMuda);background:var(--warnaMuda);text-align:center}
+#sheetKet:focus{border-color:var(--warna);box-shadow:0 0 0 4px var(--warnaMuda);background:#fff}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.key{height:62px;border:0;border-radius:20px;background:var(--warnaMuda);font-size:27px;font-weight:800;color:#16211b;transition:transform .12s,background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.key:active{transform:scale(.88);background:var(--warna);color:#fff}
+.key.kecil{font-size:20px;color:var(--warna)}
+.key.hapus{color:#e11d48;background:#ffeef0}
+.key.hapus:active{background:#e11d48;color:#fff}
+.tombolOK{width:100%;height:66px;margin-top:14px;border:0;border-radius:20px;background:linear-gradient(135deg,var(--warna),var(--warna)cc);color:#fff;font-size:21px;font-weight:900;letter-spacing:1px;box-shadow:0 16px 30px var(--warnaMuda);transition:transform .15s}
+.tombolOK:active{transform:scale(.95)}
+.batal{width:100%;margin-top:11px;padding:15px;border:0;border-radius:16px;background:#eef3f0;color:#5b6b62;font-weight:900;font-size:16px;transition:transform .15s}
+.batal:active{transform:scale(.96)}
 #toast{position:fixed;left:50%;bottom:115px;transform:translate(-50%,20px);background:#045c3a;color:#fff;padding:14px 22px;border-radius:99px;font-weight:800;z-index:90;opacity:0;pointer-events:none;transition:.35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 14px 30px #045c3a55;white-space:nowrap}
 #toast.tampil{opacity:1;transform:translate(-50%,0)}
 </style></head><body>
@@ -165,14 +173,12 @@ input:focus{border-color:#0a9d63;box-shadow:0 0 0 4px #0a9d6322}
 
 <section class="page" id="page-rekap">
 <h2 class="judul">Rekap</h2>
-
 <div id="rekapBulan">
 <div class="tahunBar"><button onclick="gantiTahun(-1)">‹</button>
 <div style="text-align:center"><small>REKAPAN TAHUN</small><h3 id="tahunTampil">2026</h3></div>
 <button onclick="gantiTahun(1)">›</button></div>
 <div class="gridBulan" id="gridBulan"></div>
 </div>
-
 <div id="rekapKalender" style="display:none">
 <button class="kembali" onclick="balikBulan()">← Kembali ke Bulan</button>
 <h2 class="judul" id="judulKalender" style="margin-bottom:2px">Januari 2026</h2>
@@ -215,17 +221,29 @@ input:focus{border-color:#0a9d63;box-shadow:0 0 0 4px #0a9d6322}
 <div class="sheet"><div class="garis"></div>
 <div class="sheetHead"><div class="sheetIkon" id="sheetIkon">⛽</div>
 <div><h3 id="sheetJudul">Bensin</h3><p id="sheetSub">Pengeluaran hari ini</p></div></div>
-<div class="label">NOMINAL</div>
-<div class="nominalBox"><span>Rp</span><input id="sheetNominal" type="number" inputmode="numeric" placeholder="0"></div>
-<div class="label">KETERANGAN</div>
-<input id="sheetKet" placeholder="Boleh dikosongkan">
-<div class="sheetBtn"><button class="batal" onclick="tutupSheet()">Batal</button>
-<button class="simpan" onclick="simpanSheet()">Simpan</button></div>
+<div class="nominalGedhe" id="nominalGedhe"><small>Rp</small> 0</div>
+<input id="sheetKet" placeholder="Keterangan (boleh dikosongkan)">
+<div class="keypad">
+<button class="key" onclick="pencet('1')">1</button>
+<button class="key" onclick="pencet('2')">2</button>
+<button class="key" onclick="pencet('3')">3</button>
+<button class="key" onclick="pencet('4')">4</button>
+<button class="key" onclick="pencet('5')">5</button>
+<button class="key" onclick="pencet('6')">6</button>
+<button class="key" onclick="pencet('7')">7</button>
+<button class="key" onclick="pencet('8')">8</button>
+<button class="key" onclick="pencet('9')">9</button>
+<button class="key kecil" onclick="pencet('000')">000</button>
+<button class="key" onclick="pencet('0')">0</button>
+<button class="key hapus" onclick="hapusAngka()">⌫</button>
+</div>
+<button class="tombolOK" onclick="simpanSheet()">✓ OK</button>
+<button class="batal" onclick="tutupSheet()">Batal</button>
 </div></div>
 <div id="toast">✓ Tersimpan</div>
 
 <script>
-let sembunyi=false,semua=false,detailKat='',sheetNama='',sheetJenis='keluar';
+let sembunyi=false,semua=false,detailKat='',sheetNama='',sheetJenis='keluar',nominalAngka='';
 let tahunRekap=new Date().getFullYear(),bulanDipilih=null,tanggalDipilih='';
 const $=id=>document.getElementById(id);
 let jam=new Date().getHours();
@@ -234,7 +252,7 @@ const bulanIni=new Date().toISOString().slice(0,7);
 $('bulanKat').value=bulanIni;
 const namaBulans=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const warnaBulans=['#0a9d63','#ec4899','#f59e0b','#7c3aed','#0284c7','#e11d48','#f97316','#2563eb','#16a34a','#d97706','#9333ea','#045c3a'];
-const kategoris=[['🛒','Belanja Dapur','#dcf5e7','#0a9d63'],['⚡','Listrik','#fef3c7','#2563eb'],['🚌','Transport','#dbeafe','#f97316'],['🎒','Anak Sekolah','#ede9fe','#7c3aed'],['⛽','Bensin','#ffedd5','#f59e0b'],['🚬','Rokok','#f1f5f9','#64748b'],['🍦','Jajan Anak','#ffe4e6','#ec4899'],['•••','Lainnya','#dcf5e7','#0a9d63'],['🍚','Makan','#fef3c7','#d97706'],['🏠','Rumah Tangga','#e0f2fe','#0284c7'],['💊','Kesehatan','#ffe4e6','#e11d48'],['💼','Gaji / Usaha','#dcf5e7','#045c3a']];
+const kategoris=[['🛒','Belanja Dapur','#dcf5e7','#0a9d63'],['⚡','Listrik','#dbeafe','#2563eb'],['🚌','Transport','#ffedd5','#f97316'],['🎒','Anak Sekolah','#ede9fe','#7c3aed'],['⛽','Bensin','#fef3c7','#f59e0b'],['🚬','Rokok','#f1f5f9','#64748b'],['🍦','Jajan Anak','#ffe4e6','#ec4899'],['•••','Lainnya','#dcf5e7','#0a9d63'],['🍚','Makan','#fef3c7','#d97706'],['🏠','Rumah Tangga','#e0f2fe','#0284c7'],['💊','Kesehatan','#ffe4e6','#e11d48'],['💼','Gaji / Usaha','#dcf5e7','#045c3a']];
 let data=JSON.parse(localStorage.getItem('keuanganBuFitri')||'[]');
 let anggaran=Number(localStorage.getItem('anggaranBuFitri')||3000000);
 let nama=localStorage.getItem('namaBuFitri')||'Bu Fitri';
@@ -242,6 +260,17 @@ const rp=n=>sembunyi?'Rp••••••':'Rp '+Number(n).toLocaleString('id-I
 const rpSingkat=n=>n>=1000000?'Rp'+(n/1000000).toString().replace('.',',').replace(',0','')+'jt':n>=1000?'Rp'+Math.round(n/1000)+'rb':'Rp'+n;
 const namaKat=k=>(k||'Lainnya').replace(/^[^ ]+ /,'');
 const dua=n=>String(n).padStart(2,'0');
+let audioCtx=null;
+function bunyi(frekuensi,durasi=0.07){
+try{
+if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+if(audioCtx.state==='suspended')audioCtx.resume();
+let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+o.type='sine';o.frequency.value=frekuensi;
+g.gain.setValueAtTime(0.18,audioCtx.currentTime);
+g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+durasi);
+o.connect(g);g.connect(audioCtx.destination);
+o.start();o.stop(audioCtx.currentTime+durasi)}catch(e){}}
 function toast(teks){$('toast').textContent=teks;$('toast').classList.add('tampil');
 setTimeout(()=>$('toast').classList.remove('tampil'),2200)}
 function buka(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('aktif'));
@@ -254,28 +283,48 @@ let tampil=semua?kategoris:kategoris.slice(0,8);
 let html=tampil.map(k=>`<div onclick="inputCepat('${k[1]}','keluar')"><i style="background:${k[2]}">${k[0]}</i>${k[1]}</div>`).join('');
 if(semua)html+=`<div onclick="inputCepat('Pemasukan','masuk')"><i style="background:#045c3a">💰</i>Tambah Pemasukan</div>`;
 $('gridKat').innerHTML=html}
+function tampilNominal(){
+let el=$('nominalGedhe');
+el.innerHTML='<small>Rp</small> '+Number(nominalAngka||0).toLocaleString('id-ID');
+el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+function pencet(a){
+if(nominalAngka.length>=12)return;
+nominalAngka=(nominalAngka+a).replace(/^0+(?=\d)/,'');
+tampilNominal();
+bunyi(a==='000'?520:600+Number(a)*45);
+if(navigator.vibrate)navigator.vibrate(18)}
+function hapusAngka(){
+nominalAngka=nominalAngka.slice(0,-1);tampilNominal();
+bunyi(320,0.09);
+if(navigator.vibrate)navigator.vibrate(30)}
 function inputCepat(namaKatInput,jenisInput){
-sheetNama=namaKatInput;sheetJenis=jenisInput;
+sheetNama=namaKatInput;sheetJenis=jenisInput;nominalAngka='';
 let k=kategoris.find(x=>x[1]===namaKatInput);
+let warna=jenisInput==='masuk'?'#0a9d63':(k?k[3]:'#0a9d63');
+let warnaMuda=jenisInput==='masuk'?'#dcf5e7':(k?k[2]:'#dcf5e7');
+$('overlay').style.setProperty('--warna',warna);
+$('overlay').style.setProperty('--warnaMuda',warnaMuda);
 $('sheetIkon').textContent=jenisInput==='masuk'?'💰':(k?k[0]:'•••');
-$('sheetIkon').style.background=jenisInput==='masuk'?'#dcf5e7':(k?k[2]:'#dcf5e7');
+$('sheetIkon').style.background=warnaMuda;
 $('sheetJudul').textContent=jenisInput==='masuk'?'Tambah Pemasukan':namaKatInput;
 $('sheetSub').textContent=(jenisInput==='masuk'?'Pemasukan':'Pengeluaran')+' hari ini';
-$('sheetNominal').value='';$('sheetKet').value='';
+$('sheetKet').value='';tampilNominal();
 let ikon=$('sheetIkon');ikon.style.animation='none';void ikon.offsetWidth;ikon.style.animation='';
 $('overlay').classList.add('buka');
-setTimeout(()=>$('sheetNominal').focus(),380)}
+bunyi(700,0.06);if(navigator.vibrate)navigator.vibrate(15)}
 function tutupSheet(){$('overlay').classList.remove('buka')}
 function simpanSheet(){
-let n=Number($('sheetNominal').value);
-if(!n)return $('sheetNominal').focus();
+let n=Number(nominalAngka);
+if(!n){tampilNominal();bunyi(240,0.12);if(navigator.vibrate)navigator.vibrate([40,40,40]);return}
 let k=kategoris.find(x=>x[1]===sheetNama);
 data.unshift({jenis:sheetJenis,ket:$('sheetKet').value.trim()||sheetNama,
 kategori:k?k[0]+' '+k[1]:'💰 Pemasukan',nominal:n,
 iso:new Date().toISOString().slice(0,10),
 tanggal:new Date().toLocaleDateString('id-ID'),
 jam:new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})});
-tutupSheet();render();toast('✓ '+sheetNama+' '+rp(n)+' tersimpan')}
+tutupSheet();render();toast('✓ '+sheetNama+' '+rp(n)+' tersimpan');
+bunyi(880,0.12);setTimeout(()=>bunyi(1320,0.18),110);
+if(navigator.vibrate)navigator.vibrate([30,50,30])}
 function bukaDetail(namaK){detailKat=namaK;buka('detail');render()}
 function totalBulan(bln){let m=0,k=0;data.forEach(d=>{if((d.iso||'').startsWith(bln))d.jenis==='masuk'?m+=d.nominal:k+=d.nominal});return{m,k,saldo:m-k}}
 function barsKat(bln,batas){
@@ -286,7 +335,7 @@ return urut.length?urut.map(([n,v])=>{let k=kategoris.find(x=>x[1]===n)||kategor
 return `<div class="katBar" onclick="bukaDetail('${n}')"><div class="nama"><span class="titik" style="background:${k[3]}"></span>${n}</div><div class="track"><i style="width:${v/maks*100}%;background:${k[3]}"></i></div><b>${rp(v)}</b></div>`}).join('')
 :'<div class="kosong">Belum ada pengeluaran bulan ini</div>'}
 function itemHTML(d,i){return `<div class="item"><div><b>${d.ket}</b><br><small>${d.kategori||''} • ${d.tanggal}</small></div><div style="display:flex;align-items:center"><span class="${d.jenis==='masuk'?'plus':'minus'}">${d.jenis==='masuk'?'+':'-'}${rp(d.nominal)}</span><button class="aksi" onclick="edit(${i})">✏️</button><button class="aksi" onclick="hapus(${i})">🗑</button></div></div>`}
-function gantiTahun(arah){tahunRekap+=arah;renderBulan(arah>0?'geserKanan':'geserKiri')}
+function gantiTahun(arah){tahunRekap+=arah;renderBulan(arah>0?'geserKanan':'geserKiri');bunyi(arah>0?760:560,0.06)}
 function renderBulan(animasi){
 $('tahunTampil').textContent=tahunRekap;
 let skrg=new Date();
@@ -301,12 +350,14 @@ function bukaBulan(i){bulanDipilih=i;tanggalDipilih='';
 $('rekapBulan').style.display='none';
 let kal=$('rekapKalender');kal.style.display='block';
 kal.style.animation='none';void kal.offsetWidth;kal.style.animation='masuk .4s ease';
+bunyi(700,0.06);if(navigator.vibrate)navigator.vibrate(15);
 render();window.scrollTo(0,0)}
 function balikBulan(){$('rekapKalender').style.display='none';
 let b=$('rekapBulan');b.style.display='block';
 b.style.animation='none';void b.offsetWidth;b.style.animation='geserKiri .4s ease';
 bulanDipilih=null;renderBulan();window.scrollTo(0,0)}
 function klikTanggal(iso){tanggalDipilih=iso;renderKalender();
+bunyi(720,0.05);if(navigator.vibrate)navigator.vibrate(12);
 let el=$('detailTanggal');el.style.animation='none';void el.offsetWidth;el.style.animation='';
 el.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function renderKalender(){
