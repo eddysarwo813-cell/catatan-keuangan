@@ -2,6 +2,9 @@
 <html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keuangan Bu Fitri</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#07864b">
+<link rel="icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:linear-gradient(180deg,#eef7f0,#f7f9f7);padding:18px;color:#17301f}
 .logo{display:block;margin:0;width:175px;filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply}
@@ -190,4 +193,5 @@ function gantiTahun(n){tahunRekap+=n;renderRekap()}
 function simpanNama(){nama=namaApp.value||nama;localStorage.setItem("namaApp",nama);render();toast("✓ Jeneng e wis diganti")}
 function tab(id){["beranda","transaksi","rekap","pengaturan"].forEach(x=>document.getElementById(x).style.display=x==id?"block":"none");window.scrollTo(0,0)}
 render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
 </script></body></html>
