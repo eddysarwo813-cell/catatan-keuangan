@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8">
+<html lang="id">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keuangan Bu Fitri</title>
 <link rel="manifest" href="manifest.json">
@@ -9,11 +11,76 @@
 <style>
 *{box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#dcebe2;color:#14201a}
-#splash{position:fixed;inset:0;background:#fff;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
-#splash img{width:82%;max-width:380px;animation:zoom .7s}
-#splash p{color:#888;font-size:13px;letter-spacing:2px;margin-top:20px}
+#splash{position:fixed;inset:0;background:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.5s}
+#splash img{width:82%;max-width:380px}
+#splash p{color:#888;font-size:13px;letter-spacing:2px;margin-top:18px}
 #splash.ilang{opacity:0;pointer-events:none}
-@keyframes zoom{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
-.wrap{max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 112px;box-shadow:0 0 40px #065f4633;
-background:
-url("data:image/svg+xml,[STRIPPED]
+.wrap{max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 40px;box-shadow:0 0 40px #065f4633;background:radial-gradient(circle at 90% 0,#12a86626 0 120px,transparent 121px),radial-gradient(circle at 0 320px,#065f4618 0 100px,transparent 101px),linear-gradient(180deg,#eaf5ef,#f7f9f7 45%)}
+.top{display:flex;align-items:center;gap:12px}
+.logoHeader{width:148px;flex:none}
+.logoHeader img{width:100%;display:block}
+.brand small{color:#12a866;font-size:10px;font-weight:700;letter-spacing:2px}
+.brand h1{font-size:22px;margin:2px 0;color:#065f46;white-space:nowrap}
+.brand p{margin:0;color:#667;font-size:12px}
+.card{margin-top:20px;background:linear-gradient(135deg,#065f46,#12a866);color:#fff;border-radius:24px;padding:22px;box-shadow:0 14px 30px #065f4640}
+.card small{opacity:.85}
+.card h2{font-size:34px;margin:6px 0 18px}
+.row{display:flex;gap:12px}
+.mini{flex:1;background:#ffffff22;border-radius:16px;padding:12px}
+.mini b{display:block;margin-top:4px}
+.panel{background:#fff;border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 8px 24px #065f4614}
+.panel h3{margin:0 0 14px;color:#065f46}
+input,select{width:100%;padding:13px;border:1px solid #dcebe2;border-radius:14px;margin-bottom:10px;font-size:15px;background:#f7fbf8}
+button{width:100%;padding:14px;border:0;border-radius:14px;background:#12a866;color:#fff;font-weight:800;font-size:15px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eef3f0}
+.item small{color:#889}
+.plus{color:#12a866;font-weight:800}
+.minus{color:#e11d48;font-weight:800}
+.del{background:none;color:#e11d48;width:auto;padding:4px 0 4px 10px}
+.kosong{text-align:center;color:#99a;padding:18px}
+</style>
+</head>
+<body>
+<div id="splash"><img src="logo.png" alt="RVSK"><p>KEUANGAN BU FITRI</p></div>
+
+<div class="wrap">
+  <div class="top">
+    <div class="logoHeader"><img src="logo.png" alt="RVSK"></div>
+    <div class="brand">
+      <small>CATATAN KEUANGAN</small>
+      <h1>Halo, Bu Fitri 👋</h1>
+      <p id="tgl"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <small>Total Saldo</small>
+    <h2 id="saldo">Rp0</h2>
+    <div class="row">
+      <div class="mini">⬇ Pemasukan<b id="masuk">Rp0</b></div>
+      <div class="mini">⬆ Pengeluaran<b id="keluar">Rp0</b></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Tambah Transaksi</h3>
+    <select id="jenis">
+      <option value="masuk">Pemasukan</option>
+      <option value="keluar">Pengeluaran</option>
+    </select>
+    <input id="ket" placeholder="Keterangan, contone: Gaji / Belanja">
+    <input id="nominal" type="number" inputmode="numeric" placeholder="Nominal, contone: 50000">
+    <button onclick="tambah()">+ Simpan Transaksi</button>
+  </div>
+
+  <div class="panel">
+    <h3>Riwayat Transaksi</h3>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>
+setTimeout(()=>document.getElementById('splash').classList.add('ilang'),1600);
+document.getElementById('tgl').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let data=JSON.parse(localStorage.getItem('keuanganBuFitri')||'[]');
+const
