@@ -1,12 +1,19 @@
 {
   "name": "Keuangan Bu Fitri",
   "short_name": "Bu Fitri",
-  "start_url": "index.html",
+  "description": "My-wallet catatan keuangan rumah tangga Bu Fitri",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
-  "background_color": "#f7faf8",
-  "theme_color": "#0b6e3f",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#16a34a",
   "icons": [
-    { "src": "icon.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
