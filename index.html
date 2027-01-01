@@ -40,12 +40,13 @@ input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-rad
 <h3>Total Pengeluaran per Kategori Bulan Ini</h3>
 <div class="row" id="totalKat"></div>
 <h2>Kategori</h2><div class="grid" id="grid"></div>
-<p style="color:#888">Pencet kategori ne kanggo nambah pengeluaran.</p>
+<p style="color:#888">Pencet kategori ne kanggo nambah pengeluaran. Pencet Rekap Bulanan kanggo ndelok rekap Januari-Desember.</p>
 <button onclick="tambahMasuk()">+ Tambah Pemasukan</button>
 </div>
 <div id="transaksi" style="display:none"><h2>Transaksi Bulan Ini</h2><div id="list"></div></div>
 <div id="rekap" style="display:none">
-<h2>Rekap Saben Bulan</h2>
+<button onclick="tab('beranda')">◀ Bali</button>
+<h2>Rekap Bulanan</h2>
 <div class="tahun"><button onclick="gantiTahun(-1)">◀</button><h3 id="thnRekap"></h3><button onclick="gantiTahun(1)">▶</button></div>
 <div class="row" id="kotakBulan"></div>
 <div id="detailBulan"></div>
@@ -78,7 +79,8 @@ function render(){
  totalKat.innerHTML=KAT.map(k=>{
   let t=bl.filter(d=>d.kategori==k[0]).reduce((a,d)=>a+d.nominal,0);
   return `<div class="card"><small>${k[1]} Pengeluaran ${k[0]} Bulan Ini</small><b class="merah">${rp(t)}</b></div>`}).join("");
- grid.innerHTML=KAT.map(k=>`<div class="kat" onclick="tambah('${k[0]}')"><div class="ikon" style="background:${k[2]}">${k[1]}</div>${k[0]}</div>`).join("");
+ grid.innerHTML=KAT.map(k=>`<div class="kat" onclick="tambah('${k[0]}')"><div class="ikon" style="background:${k[2]}">${k[1]}</div>${k[0]}</div>`).join("")
+  +`<div class="kat" onclick="tab('rekap')"><div class="ikon" style="background:#0a7a4b">📊</div><b>Rekap Bulanan</b></div>`;
  list.innerHTML=bl.slice().reverse().map(d=>`<div class="tx"><span>${d.kategori}<br><small>${d.ket||""} ${new Date(d.tgl).toLocaleDateString("id-ID")}</small></span><b class="${d.jenis=="masuk"?"ijo":"merah"}">${d.jenis=="masuk"?"+":"-"}${rp(d.nominal)}</b></div>`).join("")||"Durung ono transaksi";
  renderRekap();
 }
@@ -87,8 +89,9 @@ function renderRekap(){
  thnRekap.textContent="Tahun "+tahunRekap;
  kotakBulan.innerHTML=BULAN.map((namaBulan,m)=>{
   let isi=dataBulan(m,tahunRekap);
+  let msk=isi.filter(d=>d.jenis=="masuk").reduce((a,d)=>a+d.nominal,0);
   let kl=isi.filter(d=>d.jenis=="keluar").reduce((a,d)=>a+d.nominal,0);
-  return `<div class="bulan" onclick="pilihBulan(${m})"><h3>📁 ${namaBulan}</h3><small>Total pengeluaran</small><b class="merah">${rp(kl)}</b><small>${isi.length} transaksi, pencet kanggo rincian</small></div>`}).join("");
+  return `<div class="bulan" onclick="pilihBulan(${m})"><h3>📁 ${namaBulan}</h3><small>Total pengeluaran</small><b class="merah">${rp(kl)}</b><small>Pemasukan ${rp(msk)}<br>Sisa ${rp(msk-kl)}<br>${isi.length} transaksi</small></div>`}).join("");
  let isi=dataBulan(bulanDipilih,tahunRekap);
  let msk=isi.filter(d=>d.jenis=="masuk").reduce((a,d)=>a+d.nominal,0);
  let klr=isi.filter(d=>d.jenis=="keluar").reduce((a,d)=>a+d.nominal,0);
@@ -115,6 +118,6 @@ function tambahMasuk(){
  data.push({jenis:"masuk",kategori:"Pemasukan",nominal:n,ket:prompt("Keterangan:")||"",tgl:new Date().toISOString()});simpan();
 }
 function simpanNama(){nama=namaApp.value||nama;localStorage.setItem("namaApp",nama);render();alert("Jeneng e wis diganti")}
-function tab(id){["beranda","transaksi","rekap","pengaturan"].forEach(x=>document.getElementById(x).style.display=x==id?"block":"none")}
+function tab(id){["beranda","transaksi","rekap","pengaturan"].forEach(x=>document.getElementById(x).style.display=x==id?"block":"none");window.scrollTo(0,0)}
 render();
 </script></body></html>
