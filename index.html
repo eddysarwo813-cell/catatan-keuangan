@@ -432,4 +432,6 @@ if(j.nama){nama=j.nama;localStorage.setItem('namaBuFitri',nama)}
 render();toast('✓ Restore berhasil')}catch(x){alert('File backup tidak valid')}})}
 function resetData(){if(confirm('Hapus semua data?')){localStorage.clear();location.reload()}}
 render();
-</script></body></html>
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body></html>
