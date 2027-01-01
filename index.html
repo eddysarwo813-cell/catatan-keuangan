@@ -12,8 +12,8 @@ body{background:#eaf7ef;color:#14233b}
 .hero:after{content:"";position:absolute;right:-70px;bottom:-95px;width:260px;height:260px;border:34px solid #ffffff22;border-radius:50%}
 .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
 .logo{text-align:center}
-.logo b{display:block;background:#f57c00;color:#fff;padding:9px 12px;border-radius:14px;font-size:20px;letter-spacing:1px}
-.logo span{font-size:10px;font-weight:bold;letter-spacing:1px}
+.logo img{width:92px;height:auto;display:block;margin:auto;border-radius:12px}
+.logo span{font-size:10px;font-weight:bold;letter-spacing:1px;color:#fff}
 .hero h1{font-size:28px;margin-top:20px}
 .hero p{opacity:.92;margin-top:6px;line-height:1.45}
 .card{background:#fff;margin:-48px 16px 16px;padding:20px;border-radius:24px;box-shadow:0 10px 28px #0002;position:relative;z-index:2}
@@ -57,7 +57,7 @@ body{background:#eaf7ef;color:#14233b}
 
 <main id="beranda">
 <section class="hero">
-<div class="top"><div></div><div class="logo"><b>RVSK</b><span>PROJECT.APK</span></div></div>
+<div class="top"><div></div><div class="logo"><img src="IMG-20270101-WA2487.jpg" alt="RVSK"><span>PROJECT.APK</span></div></div>
 <h1>Selamat malam, Bu Fitri 👋</h1>
 <p>Catat, pantau, dan kelola keuangan keluarga dengan mudah.</p>
 </section>
@@ -88,7 +88,7 @@ body{background:#eaf7ef;color:#14233b}
 <main id="rekap" class="page">
 <section class="hero">
 <div class="top"><button class="back" onclick="showPage('beranda')">‹</button>
-<div class="logo"><b>RVSK</b><span>PROJECT.APK</span></div></div>
+<div class="logo"><img src="IMG-20270101-WA2487.jpg" alt="RVSK"><span>PROJECT.APK</span></div></div>
 <h1>Rekap Bulanan</h1><p>Ringkasan pemasukan &amp; pengeluaran per tanggal</p>
 </section>
 <section class="card" id="daftarBulan"></section>
@@ -97,7 +97,7 @@ body{background:#eaf7ef;color:#14233b}
 <main id="detail" class="page">
 <section class="hero">
 <div class="top"><button class="back" onclick="showPage('rekap')">‹</button>
-<div class="logo"><b>RVSK</b><span>PROJECT.APK</span></div></div>
+<div class="logo"><img src="IMG-20270101-WA2487.jpg" alt="RVSK"><span>PROJECT.APK</span></div></div>
 <h1 id="judulDetail"></h1><p>Rincian transaksi hari ini</p>
 </section>
 <section class="card">
@@ -112,7 +112,7 @@ body{background:#eaf7ef;color:#14233b}
 <main id="transaksiPage" class="page">
 <section class="hero">
 <div class="top"><button class="back" onclick="showPage('beranda')">‹</button>
-<div class="logo"><b>RVSK</b><span>PROJECT.APK</span></div></div>
+<div class="logo"><img src="IMG-20270101-WA2487.jpg" alt="RVSK"><span>PROJECT.APK</span></div></div>
 <h1>Transaksi</h1><p>Semua pemasukan &amp; pengeluaran</p>
 </section>
 <section class="card" id="isiTransaksi"></section>
@@ -121,7 +121,7 @@ body{background:#eaf7ef;color:#14233b}
 <main id="pengaturan" class="page">
 <section class="hero">
 <div class="top"><button class="back" onclick="showPage('beranda')">‹</button>
-<div class="logo"><b>RVSK</b><span>PROJECT.APK</span></div></div>
+<div class="logo"><img src="IMG-20270101-WA2487.jpg" alt="RVSK"><span>PROJECT.APK</span></div></div>
 <h1>Pengaturan</h1><p>RVSK PROJECT.APK</p>
 </section>
 <section class="card">
@@ -155,7 +155,6 @@ let transaksi=JSON.parse(localStorage.getItem("rvsk")||"[]");
 let jenisAktif="keluar",kategoriAktif="";
 const rp=n=>"Rp "+Math.abs(n).toLocaleString("id-ID");
 const sama=(x,y,m,d)=>x.getFullYear()==y&&x.getMonth()==m&&x.getDate()==d;
-
 function showPage(id){
 ["beranda","rekap","detail","transaksiPage","pengaturan"].forEach(x=>
 document.getElementById(x).style.display=x==id?"block":"none");
@@ -187,7 +186,6 @@ isiTransaksi.innerHTML=transaksi.length?transaksi.slice().reverse().map(t=>
 gridKategori.innerHTML=kategori.map(k=>
 `<button class="icon" onclick="klikKategori('${k[0]}')">
 <div class="box" style="background:${k[2]}">${k[1]}</div><span>${k[0]}</span></button>`).join("");
-
 function klikKategori(nama){
 if(nama=="Rekap Bulanan"){buatBulan();showPage("rekap");}
 else if(nama=="Beranda")window.scrollTo({top:0,behavior:"smooth"});
