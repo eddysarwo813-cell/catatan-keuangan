@@ -127,10 +127,8 @@ input:focus{border-color:#0a9d63;box-shadow:0 0 0 4px #0a9d6322}
 .key.kecil{font-size:20px;color:var(--warna)}
 .key.hapus{color:#e11d48;background:#ffeef0}
 .key.hapus:active{background:#e11d48;color:#fff}
-.tombolOK{width:100%;height:66px;margin-top:14px;border:0;border-radius:20px;background:linear-gradient(135deg,var(--warna),var(--warna)cc);color:#fff;font-size:21px;font-weight:900;letter-spacing:1px;box-shadow:0 16px 30px var(--warnaMuda);transition:transform .15s}
+.tombolOK{width:100%;height:66px;margin-top:14px;border:0;border-radius:20px;background:var(--warna);color:#fff;font-size:21px;font-weight:900;letter-spacing:1px;box-shadow:0 16px 30px var(--warnaMuda);transition:transform .15s,background .3s}
 .tombolOK:active{transform:scale(.95)}
-.batal{width:100%;margin-top:11px;padding:15px;border:0;border-radius:16px;background:#eef3f0;color:#5b6b62;font-weight:900;font-size:16px;transition:transform .15s}
-.batal:active{transform:scale(.96)}
 #toast{position:fixed;left:50%;bottom:115px;transform:translate(-50%,20px);background:#045c3a;color:#fff;padding:14px 22px;border-radius:99px;font-weight:800;z-index:90;opacity:0;pointer-events:none;transition:.35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 14px 30px #045c3a55;white-space:nowrap}
 #toast.tampil{opacity:1;transform:translate(-50%,0)}
 </style></head><body>
@@ -238,7 +236,6 @@ input:focus{border-color:#0a9d63;box-shadow:0 0 0 4px #0a9d6322}
 <button class="key hapus" onclick="hapusAngka()">⌫</button>
 </div>
 <button class="tombolOK" onclick="simpanSheet()">✓ OK</button>
-<button class="batal" onclick="tutupSheet()">Batal</button>
 </div></div>
 <div id="toast">✓ Tersimpan</div>
 
