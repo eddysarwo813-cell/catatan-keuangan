@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keuangan Bu Fitri</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6e3f">
+<style>
+body{font-family:sans-serif;margin:0;background:#f7faf8;color:#14213d;padding:18px 14px 110px}
+small{color:#667085}.atas{display:flex;align-items:center;gap:12px}
+.avatar{width:52px;height:52px;border-radius:50%;background:#cdeeda;color:#0b6e3f;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold}
+h1{margin:16px 0 2px;color:#0b6e3f;font-size:30px}
+.bulan{float:right;background:#fff;border:1px solid #ddd;padding:8px 12px;border-radius:12px}
+.saldo{background:linear-gradient(135deg,#075e36,#12a05c);color:#fff;border-radius:22px;padding:20px;margin:18px 0 12px;clear:both}
+.saldo .duit{font-size:36px;font-weight:bold;margin:8px 0}
+.bar{background:#ffffff55;height:8px;border-radius:8px}.isi{background:#fff;height:8px;border-radius:8px;width:0}
+.jejer{display:flex;gap:12px}.kotak{flex:1;background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 8px #0001}
+.kotak b{font-size:19px}.ijo{color:#0b6e3f}.merah{color:#d92d20}
+h2{font-size:20px;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center;font-size:13px}
+.ikon{width:58px;height:58px;margin:0 auto 6px;border-radius:16px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px}
+.card{background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 2px 8px #0001}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.row .ikon{width:44px;height:44px;font-size:22px;margin:0}.row .tengah{flex:1}
+input,select,button{width:100%;padding:13px;margin:6px 0;font-size:16px;border-radius:12px;box-sizing:border-box}
+button{background:#0b6e3f;color:#fff;border:0;font-weight:bold}
+.tambah{position:fixed;left:14px;right:14px;bottom:58px;padding:16px;font-size:18px;border-radius:16px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;font-size:12px;color:#667085}
+.nav b{color:#0b6e3f}
+</style>
+</head>
+<body>
+<div class="atas"><div class="avatar">F</div>
+<div><small id="salam">Selamat pagi,</small><br><b style="font-size:22px">Bu Fitri</b></div></div>
+<div class="bulan" id="bulan"></div>
+<h1>Keuangan Bu Fitri</h1><small>Catat pengeluaran rumah tangga</small>
+<div class="saldo"><small style="color:#dff5e8">Saldo Bulan Ini</small>
+<div class="duit" id="saldo">Rp0</div><div id="anggaran">dari pemasukan Rp0</div><br>
+<div class="bar"><div class="isi" id="bar"></div></div>
+<div style="text-align:right" id="persen">0% tersisa</div></div>
+<div class="jejer">
+<div class="kotak"><small>Pemasukan</small><br><b class="ijo" id="masuk">Rp0</b><br><small>bulan ini</small></div>
+<div class="kotak"><small>Pengeluaran Hari Ini</small><br><b id="dinaiki">Rp0</b><br><small class="merah" id="transaksi">0 transaksi</small></div>
+</div>
+<h2>Kategori</h2><div class="grid" id="grid"></div>
+<h2>Pengeluaran Terakhir</h2><div class="card" id="riwayat"></div>
+<h2 id="form">Tambah Catetan</h2>
+<div class="card" style="padding:14px">
+<select id="jenis"><option value="metu">Pengeluaran</option><option value="masuk">Pemasukan</option></select>
+<select id="kategori"></select>
+<input id="jumlah" type="number" placeholder="Jumlah, contone 45000">
+<input id="catatan" placeholder="Catatan, contone Indomaret">
+<button onclick="tambah()">Simpen</button>
+<button style="background:#888" onclick="hapus()">Hapus catetan terakhir</button>
+</div>
+<button class="tambah" onclick="document.getElementById('form').scrollIntoView();document.getElementById('jumlah').focus()">+ Tambah Pengeluaran</button>
+<div class="nav"><b>Beranda</b><span>Transaksi</span><span>Laporan</span><span>Dompet</span><span>Pengaturan</span></div>
+<script>
+var KAT=[["🛒","Belanja Dapur","#12a05c"],["⚡","Listrik","#f5a623"],["🚌","Transport","#2477e0"],["🎓","Anak Sekolah","#f2762e"],["⛽","Bensin","#5aa7e8"],["•••","Liane","#c9b8f5"],["💰","Gaji / Pemasukan","#0b6e3f"],["❤️","Kesehatan","#e05260"],["🧾","Arisan / Cicilan","#7a5af8"]];
+var grid=document.getElementById("grid"),sel=document.getElementById("kategori"),i;
+for(i=0;i<KAT.length;i++){
+grid.innerHTML+="<div onclick='pilih("+i+")'><div class=ikon style='background:"+KAT[i][2]+"'>"+KAT[i][0]+"</div>"+KAT[i][1]+"</div>";
+sel.innerHTML+="<option>"+KAT[i][1]+"</option>"}
+function pilih(n){sel.value=KAT[n][1];document.getElementById("jenis").value=(n===6?"masuk":"metu");document.getElementById("form").scrollIntoView();document.getElementById("jumlah").focus()}
+var data=[];try{data=JSON.parse(localStorage.getItem("keuanganBuFitri")||"[]")}catch(e){}
+function rp(n){return "Rp "+n.toLocaleString("id-ID")}
+function simpen(){try{localStorage.setItem("keuanganBuFitri",JSON.stringify(data))}catch(e){}}
+function tambah(){var j=parseInt(document.getElementById("jumlah").value,10);
+if(!j){alert("Isi jumlah e sek");return}
+data.push({tgl:new Date().toISOString(),jenis:document.getElementById("jenis").value,kat:sel.value,jumlah:j,cat:document.getElementById("catatan").value});
+simpen();document.getElementById("jumlah").value="";document.getElementById("catatan").value="";tampil();window.scrollTo(0,0)}
+function hapus(){data.pop();simpen();tampil()}
+function ikonKat(nama){for(var j=0;j<KAT.length;j++){if(KAT[j][1]===nama)return KAT[j]}return KAT[5]}
+function tampil(){var s=new Date(),m=0,k=0,d=0,c=0,x,t,jam=s.getHours();
+document.getElementById("salam").textContent=jam<11?"Selamat pagi,":jam<15?"Selamat siang,":jam<19?"Selamat sore,":"Selamat malam,";
+document.getElementById("bulan").textContent=s.toLocaleDateString("id-ID",{month:"long",year:"numeric"});
+for(i=0;i<data.length;i++){x=data[i];t=new Date(x.tgl);
+if(t.getMonth()===s.getMonth()&&t.getFullYear()===s.getFullYear()){
+if(x.jenis==="masuk"){m+=x.jumlah}else{k+=x.jumlah;if(t.getDate()===s.getDate()){d+=x.jumlah;c++}}}}
+document.getElementById("saldo").textContent=rp(m-k);
+document.getElementById("masuk").textContent=rp(m);
+document.getElementById("dinaiki").textContent=rp(d);
+document.getElementById("transaksi").textContent=c+" transaksi";
+document.getElementById("anggaran").textContent="dari pemasukan "+rp(m);
+var p=m>0?Math.max(0,Math.round((m-k)/m*100)):0;
+document.getElementById("bar").style.width=p+"%";
+document.getElementById("persen").textContent=p+"% tersisa";
+var h="",n=0;
+for(i=data.length-1;i>=0&&n<8;i--){x=data[i];if(x.jenis!=="metu")continue;n++;
+var ik=ikonKat(x.kat),w=new Date(x.tgl);
+h+="<div class=row><div class=ikon style='background:"+ik[2]+"'>"+ik[0]+"</div><div class=tengah><b>"+x.kat+"</b><br><small>"+w.toLocaleDateString("id-ID")+" • "+(x.cat||"")+"</small></div><b>- "+rp(x.jumlah)+"</b></div>"}
+document.getElementById("riwayat").innerHTML=h||"<p><small>Durung ono pengeluaran</small></p>"}
+tampil();
+</script>
+<script>
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
+</script>
+</body>
+</html>
