@@ -4,7 +4,8 @@
 <title>Keuangan Bu Fitri</title>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#f4f7f5;padding:16px 16px 90px;color:#222}
-.logo{display:block;margin:0 0 6px 0;width:190px;filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply}
+.logo{display:block;margin:0 0 2px 0;width:190px;filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply}
+.project{font-weight:900;letter-spacing:5px;font-size:15px;margin:0 0 10px 2px;color:#111}
 h1{color:#0a7a4b;margin:0;font-size:28px}.sub{color:#777;margin:4px 0 16px}
 .saldo{background:linear-gradient(135deg,#0a7a4b,#12a866);color:#fff;border-radius:20px;padding:20px}
 .saldo b{font-size:36px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
@@ -18,11 +19,16 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-
 nav b{color:#0a7a4b}button{background:#0a7a4b;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px}
 input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-radius:10px;font-size:16px}
 .tx{background:#fff;border-radius:12px;padding:12px;margin-top:10px;display:flex;justify-content:space-between}
+.bulan{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 8px #0001;cursor:pointer}
+.bulan h3{margin:0;color:#0a7a4b}.bulan b{display:block;font-size:19px;margin-top:6px}
 .rekap{background:#fff;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 8px #0001}
 .rekap h3{margin:0 0 10px;color:#0a7a4b}.rekap p{margin:5px 0;display:flex;justify-content:space-between}
+.tahun{display:flex;justify-content:space-between;align-items:center}
+.tahun button{padding:8px 16px}
 </style></head><body>
 
 <img class="logo" src="logo.png?v=3" alt="RVSK">
+<div class="project">PROJECT.APK</div>
 
 <h1 id="judul">Keuangan Bu Fitri</h1><p class="sub">Catat pengeluaran rumah tangga</p>
 <div id="beranda">
@@ -38,7 +44,12 @@ input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-rad
 <button onclick="tambahMasuk()">+ Tambah Pemasukan</button>
 </div>
 <div id="transaksi" style="display:none"><h2>Transaksi Bulan Ini</h2><div id="list"></div></div>
-<div id="rekap" style="display:none"><h2>Rekap Saben Bulan</h2><div id="listRekap"></div></div>
+<div id="rekap" style="display:none">
+<h2>Rekap Saben Bulan</h2>
+<div class="tahun"><button onclick="gantiTahun(-1)">◀</button><h3 id="thnRekap"></h3><button onclick="gantiTahun(1)">▶</button></div>
+<div class="row" id="kotakBulan"></div>
+<div id="detailBulan"></div>
+</div>
 <div id="pengaturan" style="display:none"><h2>Pengaturan</h2>
 <label>Jeneng Aplikasi</label><input id="namaApp">
 <button onclick="simpanNama()">Simpan</button></div>
@@ -50,6 +61,7 @@ let data=JSON.parse(localStorage.getItem("keuangan")||"[]");
 let nama=localStorage.getItem("namaApp")||"Keuangan Bu Fitri";
 const rp=n=>"Rp "+Number(n).toLocaleString("id-ID");
 const now=new Date(),bln=now.getMonth(),thn=now.getFullYear();
+let tahunRekap=thn,bulanDipilih=bln;
 const bulanIni=d=>{let t=new Date(d.tgl);return t.getMonth()==bln&&t.getFullYear()==thn};
 function simpan(){localStorage.setItem("keuangan",JSON.stringify(data));render()}
 function render(){
@@ -68,19 +80,28 @@ function render(){
   return `<div class="card"><small>${k[1]} Pengeluaran ${k[0]} Bulan Ini</small><b class="merah">${rp(t)}</b></div>`}).join("");
  grid.innerHTML=KAT.map(k=>`<div class="kat" onclick="tambah('${k[0]}')"><div class="ikon" style="background:${k[2]}">${k[1]}</div>${k[0]}</div>`).join("");
  list.innerHTML=bl.slice().reverse().map(d=>`<div class="tx"><span>${d.kategori}<br><small>${d.ket||""} ${new Date(d.tgl).toLocaleDateString("id-ID")}</small></span><b class="${d.jenis=="masuk"?"ijo":"merah"}">${d.jenis=="masuk"?"+":"-"}${rp(d.nominal)}</b></div>`).join("")||"Durung ono transaksi";
- let grup={};
- data.forEach(d=>{let t=new Date(d.tgl),k=t.getFullYear()+"-"+t.getMonth();(grup[k]=grup[k]||[]).push(d)});
- listRekap.innerHTML=Object.keys(grup).sort().reverse().map(k=>{
-  let isi=grup[k],t=new Date(isi[0].tgl);
-  let m=isi.filter(d=>d.jenis=="masuk").reduce((a,d)=>a+d.nominal,0);
-  let kl=isi.filter(d=>d.jenis=="keluar").reduce((a,d)=>a+d.nominal,0);
-  let rincian=KAT.map(kat=>{let tot=isi.filter(d=>d.kategori==kat[0]).reduce((a,d)=>a+d.nominal,0);
-   return tot?`<p><span>${kat[1]} ${kat[0]}</span><b class="merah">${rp(tot)}</b></p>`:""}).join("");
-  return `<div class="rekap"><h3>Rekap ${BULAN[t.getMonth()]} ${t.getFullYear()}</h3>
-  <p><span>Pemasukan</span><b class="ijo">${rp(m)}</b></p>
-  <p><span>Total Pengeluaran</span><b class="merah">${rp(kl)}</b></p>
-  <p><span>Sisa Saldo</span><b>${rp(m-kl)}</b></p><hr>${rincian||"Durung ono pengeluaran"}</div>`}).join("")||"Durung ono data rekap";
+ renderRekap();
 }
+function dataBulan(m,y){return data.filter(d=>{let t=new Date(d.tgl);return t.getMonth()==m&&t.getFullYear()==y})}
+function renderRekap(){
+ thnRekap.textContent="Tahun "+tahunRekap;
+ kotakBulan.innerHTML=BULAN.map((namaBulan,m)=>{
+  let isi=dataBulan(m,tahunRekap);
+  let kl=isi.filter(d=>d.jenis=="keluar").reduce((a,d)=>a+d.nominal,0);
+  return `<div class="bulan" onclick="pilihBulan(${m})"><h3>📁 ${namaBulan}</h3><small>Total pengeluaran</small><b class="merah">${rp(kl)}</b><small>${isi.length} transaksi, pencet kanggo rincian</small></div>`}).join("");
+ let isi=dataBulan(bulanDipilih,tahunRekap);
+ let msk=isi.filter(d=>d.jenis=="masuk").reduce((a,d)=>a+d.nominal,0);
+ let klr=isi.filter(d=>d.jenis=="keluar").reduce((a,d)=>a+d.nominal,0);
+ let rincian=KAT.map(kat=>{let tot=isi.filter(d=>d.kategori==kat[0]).reduce((a,d)=>a+d.nominal,0);
+  return `<p><span>${kat[1]} ${kat[0]}</span><b class="merah">${rp(tot)}</b></p>`}).join("");
+ let daftar=isi.slice().reverse().map(d=>`<p><span>${d.kategori} <small>${new Date(d.tgl).toLocaleDateString("id-ID")}</small></span><b class="${d.jenis=="masuk"?"ijo":"merah"}">${d.jenis=="masuk"?"+":"-"}${rp(d.nominal)}</b></p>`).join("");
+ detailBulan.innerHTML=`<div class="rekap"><h3>Rekap ${BULAN[bulanDipilih]} ${tahunRekap}</h3>
+ <p><span>Pemasukan</span><b class="ijo">${rp(msk)}</b></p>
+ <p><span>Total Pengeluaran</span><b class="merah">${rp(klr)}</b></p>
+ <p><span>Sisa Saldo</span><b>${rp(msk-klr)}</b></p><hr>${rincian}<hr>${daftar||"Durung ono transaksi bulan iki"}</div>`;
+}
+function pilihBulan(m){bulanDipilih=m;renderRekap();detailBulan.scrollIntoView({behavior:"smooth"})}
+function gantiTahun(n){tahunRekap+=n;renderRekap()}
 function tambah(kat){
  let n=prompt("Nominal pengeluaran "+kat+" (Rp):");if(!n)return;
  n=parseInt(n.replace(/\D/g,""));if(!n)return alert("Nominal e ora bener kang");
