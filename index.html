@@ -129,8 +129,45 @@ input:focus{border-color:#0a9d63;box-shadow:0 0 0 4px #0a9d6322}
 .key.hapus:active{background:#e11d48;color:#fff}
 .tombolOK{width:100%;height:66px;margin-top:14px;border:0;border-radius:20px;background:var(--warna);color:#fff;font-size:21px;font-weight:900;letter-spacing:1px;box-shadow:0 16px 30px var(--warnaMuda);transition:transform .15s,background .3s}
 .tombolOK:active{transform:scale(.95)}
-#toast{position:fixed;left:50%;bottom:115px;transform:translate(-50%,20px);background:#045c3a;color:#fff;padding:14px 22px;border-radius:99px;font-weight:800;z-index:90;opacity:0;pointer-events:none;transition:.35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 14px 30px #045c3a55;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:115px;transform:translate(-50%,20px);background:#045c3a;color:#fff;padding:14px 22px;border-radius:99px;font-weight:800;z-index:95;opacity:0;pointer-events:none;transition:.35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 14px 30px #045c3a55;white-space:nowrap}
 #toast.tampil{opacity:1;transform:translate(-50%,0)}
+#dialog{position:fixed;inset:0;background:#022c1ca6;backdrop-filter:blur(0);z-index:90;display:none;align-items:center;justify-content:center;padding:26px;transition:backdrop-filter .35s ease}
+#dialog.buka{display:flex;animation:fadeIn .25s ease;backdrop-filter:blur(5px)}
+#dialog.nutup{animation:fadeOut .24s ease forwards}
+@keyframes fadeOut{to{opacity:0}}
+.kotakDialog{background:#fff;width:100%;max-width:380px;border-radius:30px;padding:30px 24px 24px;text-align:center;box-shadow:0 30px 60px #022c1c66}
+#dialog.buka .kotakDialog{animation:dialogMasuk .55s cubic-bezier(.34,1.65,.64,1) both}
+#dialog.nutup .kotakDialog{animation:dialogKeluar .24s ease-in both}
+@keyframes dialogMasuk{
+0%{opacity:0;transform:scale(.55) translateY(70px) rotate(-3deg)}
+55%{opacity:1;transform:scale(1.045) translateY(-6px) rotate(.6deg)}
+75%{transform:scale(.985) translateY(2px) rotate(0)}
+100%{opacity:1;transform:none}}
+@keyframes dialogKeluar{to{opacity:0;transform:scale(.82) translateY(36px)}}
+.dialogIkon{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-size:40px;position:relative}
+#dialog.buka .dialogIkon{animation:ikonLompat .75s cubic-bezier(.34,1.9,.64,1) .08s both}
+@keyframes ikonLompat{
+0%{transform:scale(0) rotate(-30deg)}
+55%{transform:scale(1.22) rotate(8deg)}
+75%{transform:scale(.92) rotate(-3deg)}
+100%{transform:none}}
+.dialogIkon:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid currentColor;opacity:0}
+#dialog.buka .dialogIkon:after{animation:cincin .8s ease-out .35s both}
+@keyframes cincin{0%{transform:scale(1);opacity:.45}100%{transform:scale(1.55);opacity:0}}
+.kotakDialog h3{margin:0 0 8px;font-size:22px;color:#16211b}
+.kotakDialog p{margin:0 0 22px;color:#718078;font-size:15px;line-height:1.5}
+#dialog.buka .kotakDialog h3{animation:naikHalus .45s ease .18s both}
+#dialog.buka #dialogPesan{animation:naikHalus .45s ease .26s both}
+#dialog.buka #dialogForm{animation:naikHalus .45s ease .26s both}
+#dialog.buka .dialogTombol{animation:naikHalus .45s cubic-bezier(.34,1.56,.64,1) .36s both}
+@keyframes naikHalus{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.dialogTombol{display:flex;gap:11px}
+.dialogTombol button{flex:1;height:56px;border:0;border-radius:17px;font-size:16px;font-weight:900;transition:transform .15s}
+.dialogTombol button:active{transform:scale(.93)}
+.btnBatal{background:#eef3f0;color:#43534a}
+.btnYa{background:linear-gradient(135deg,#e11d48,#f43f5e);color:#fff;box-shadow:0 12px 24px #e11d4845}
+.btnYa.ijo{background:linear-gradient(135deg,#045c3a,#0a9d63);box-shadow:0 12px 24px #045c3a45}
+.labelEdit{text-align:left;font-size:13px;font-weight:800;color:#718078;margin:0 0 6px 4px}
 </style></head><body>
 <div id="splash"><img src="logo.png"></div>
 <div class="wrap">
@@ -138,7 +175,7 @@ input:focus{border-color:#0a9d63;box-shadow:0 0 0 4px #0a9d6322}
 <section class="page aktif" id="page-beranda">
 <div class="top"><div class="logoHeader"><img src="logo.png"></div>
 <div class="brand"><small>• RVSK PROJECT.APK •</small><h1 id="salam">Selamat malam</h1><p><span id="namaUser">Bu Fitri</span> 👋</p></div>
-<div class="bell" onclick="alert('Tidak ada notifikasi')">🔔</div></div>
+<div class="bell" onclick="toast('🔔 Tidak ada notifikasi')">🔔</div></div>
 
 <div class="card"><small>Saldo Bulan Ini</small><button class="mata" onclick="sembunyi=!sembunyi;render()">👁</button>
 <div class="dompet">👛</div><h2 id="saldo">Rp0</h2><span class="naik" id="banding">↗ Keuangan terpantau rapi</span>
@@ -237,11 +274,27 @@ input:focus{border-color:#0a9d63;box-shadow:0 0 0 4px #0a9d6322}
 </div>
 <button class="tombolOK" onclick="simpanSheet()">✓ OK</button>
 </div></div>
+
+<div id="dialog" onclick="if(event.target===this)tutupDialog()">
+<div class="kotakDialog">
+<div class="dialogIkon" id="dialogIkon">🗑</div>
+<h3 id="dialogJudul">Hapus Transaksi?</h3>
+<p id="dialogPesan"></p>
+<div id="dialogForm" style="display:none">
+<p class="labelEdit">Keterangan</p><input id="editKet">
+<p class="labelEdit">Nominal (Rp)</p><input id="editNominal" type="number" inputmode="numeric">
+<p class="labelEdit">Tanggal</p><input id="editTanggal" type="date">
+</div>
+<div class="dialogTombol">
+<button class="btnBatal" onclick="tutupDialog()">Batal</button>
+<button class="btnYa" id="dialogYa" onclick="dialogOK()">Ya, Hapus</button>
+</div></div></div>
 <div id="toast">✓ Tersimpan</div>
 
 <script>
 let sembunyi=false,semua=false,detailKat='',sheetNama='',sheetJenis='keluar',nominalAngka='';
 let tahunRekap=new Date().getFullYear(),bulanDipilih=null,tanggalDipilih='';
+let dialogAksi=null,editIndex=-1;
 const $=id=>document.getElementById(id);
 let jam=new Date().getHours();
 $('salam').textContent=jam<11?'Selamat pagi':jam<15?'Selamat siang':jam<19?'Selamat sore':'Selamat malam';
@@ -270,6 +323,24 @@ o.connect(g);g.connect(audioCtx.destination);
 o.start();o.stop(audioCtx.currentTime+durasi)}catch(e){}}
 function toast(teks){$('toast').textContent=teks;$('toast').classList.add('tampil');
 setTimeout(()=>$('toast').classList.remove('tampil'),2200)}
+function bukaDialog(ikon,bg,warnaIkon,judul,pesan,teksYa,ijo,aksi){
+$('dialogIkon').textContent=ikon;$('dialogIkon').style.background=bg;
+$('dialogIkon').style.color=warnaIkon;
+$('dialogJudul').textContent=judul;$('dialogPesan').innerHTML=pesan;
+$('dialogYa').textContent=teksYa;
+$('dialogYa').className='btnYa'+(ijo?' ijo':'');
+$('dialogForm').style.display='none';
+dialogAksi=aksi;
+let d=$('dialog');d.classList.remove('buka','nutup');void d.offsetWidth;
+d.classList.add('buka');
+bunyi(440,0.07);setTimeout(()=>bunyi(660,0.09),90);
+if(navigator.vibrate)navigator.vibrate(20)}
+function tutupDialog(){
+let d=$('dialog');if(!d.classList.contains('buka'))return;
+d.classList.add('nutup');
+setTimeout(()=>{d.classList.remove('buka','nutup')},240);
+dialogAksi=null}
+function dialogOK(){let aksi=dialogAksi;tutupDialog();if(aksi)setTimeout(aksi,120)}
 function buka(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('aktif'));
 document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('aktif'));
 $('page-'+p).classList.add('aktif');
@@ -412,25 +483,44 @@ $('detailTotal').textContent=rp(totalDetail);
 $('detailList').innerHTML=daftar.map(({d,i})=>itemHTML(d,i)).join('')||'<div class="kosong">Belum ada pengeluaran kategori ini</div>'}
 $('anggaranSekarang').textContent=rp(anggaran);
 localStorage.setItem('keuanganBuFitri',JSON.stringify(data));}
-function edit(i){let k=prompt('Keterangan:',data[i].ket);if(k===null)return;
-let n=Number(prompt('Nominal:',data[i].nominal));if(!n)return;
-let t=prompt('Tanggal (TTTT-BB-HH):',data[i].iso);if(t===null)return;
-data[i].ket=k;data[i].nominal=n;data[i].iso=t;
-data[i].tanggal=new Date(t+'T00:00').toLocaleDateString('id-ID');render()}
-function hapus(i){if(confirm('Hapus transaksi ini?')){data.splice(i,1);render()}}
-function gantiNama(){let n=$('inputNama').value.trim();if(!n)return alert('Isi nama baru dulu');
+function edit(i){editIndex=i;
+bukaDialog('✏️','#dcf5e7','#0a9d63','Edit Transaksi','','✓ Simpan',true,()=>{
+let n=Number($('editNominal').value);if(!n){toast('⚠️ Nominal belum diisi');return}
+data[editIndex].ket=$('editKet').value.trim()||data[editIndex].ket;
+data[editIndex].nominal=n;
+if($('editTanggal').value){data[editIndex].iso=$('editTanggal').value;
+data[editIndex].tanggal=new Date($('editTanggal').value+'T00:00').toLocaleDateString('id-ID')}
+render();toast('✓ Transaksi diperbarui');
+bunyi(880,0.12);if(navigator.vibrate)navigator.vibrate([30,50,30])});
+$('dialogPesan').style.display='none';
+$('dialogForm').style.display='block';
+$('editKet').value=data[i].ket;
+$('editNominal').value=data[i].nominal;
+$('editTanggal').value=data[i].iso||''}
+function hapus(i){
+bukaDialog('🗑','#ffe4e6','#e11d48','Hapus Transaksi?',
+'<b style="color:#16211b">'+data[i].ket+'</b> sebesar <b style="color:#e11d48">'+rp(data[i].nominal)+'</b> akan dihapus permanen.',
+'Ya, Hapus',false,()=>{
+data.splice(i,1);render();toast('🗑 Transaksi dihapus');
+bunyi(320,0.12);if(navigator.vibrate)navigator.vibrate([40,40,40])});
+$('dialogPesan').style.display='block'}
+function gantiNama(){let n=$('inputNama').value.trim();if(!n)return toast('⚠️ Isi nama baru dulu');
 nama=n;localStorage.setItem('namaBuFitri',n);$('inputNama').value='';render();toast('✓ Nama diganti jadi '+n)}
-function aturAnggaran(){let a=Number($('inputAnggaran').value);if(!a)return alert('Isi nominal anggaran dulu');
+function aturAnggaran(){let a=Number($('inputAnggaran').value);if(!a)return toast('⚠️ Isi nominal anggaran dulu');
 anggaran=a;localStorage.setItem('anggaranBuFitri',a);$('inputAnggaran').value='';render();toast('✓ Anggaran tersimpan')}
 function backup(){let a=document.createElement('a');
 a.href=URL.createObjectURL(new Blob([JSON.stringify({data,anggaran,nama})],{type:'application/json'}));
-a.download='backup-keuangan.json';a.click()}
+a.download='backup-keuangan.json';a.click();toast('💾 Backup diunduh')}
 function restore(e){let f=e.target.files[0];if(!f)return;
 f.text().then(t=>{try{let j=JSON.parse(t);data=j.data||j;
 if(j.anggaran){anggaran=j.anggaran;localStorage.setItem('anggaranBuFitri',anggaran)}
 if(j.nama){nama=j.nama;localStorage.setItem('namaBuFitri',nama)}
-render();toast('✓ Restore berhasil')}catch(x){alert('File backup tidak valid')}})}
-function resetData(){if(confirm('Hapus semua data?')){localStorage.clear();location.reload()}}
+render();toast('✓ Restore berhasil')}catch(x){toast('⚠️ File backup tidak valid')}})}
+function resetData(){
+bukaDialog('⚠️','#fef3c7','#f59e0b','Reset Semua Data?',
+'Semua transaksi, nama, dan anggaran akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.',
+'Ya, Reset',false,()=>{localStorage.clear();location.reload()});
+$('dialogPesan').style.display='block'}
 render();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
