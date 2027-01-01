@@ -11,10 +11,10 @@
 <style>
 *{box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#dcebe2;color:#14201a}
-#splash{position:fixed;inset:0;background:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.5s}
+#splash{position:fixed;inset:0;background:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:splashIlang .5s ease 1.6s forwards}
 #splash img{width:82%;max-width:380px}
 #splash p{color:#888;font-size:13px;letter-spacing:2px;margin-top:18px}
-#splash.ilang{opacity:0;pointer-events:none}
+@keyframes splashIlang{to{opacity:0;visibility:hidden;pointer-events:none}}
 .wrap{max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 40px;box-shadow:0 0 40px #065f4633;background:radial-gradient(circle at 90% 0,#12a86626 0 120px,transparent 121px),radial-gradient(circle at 0 320px,#065f4618 0 100px,transparent 101px),linear-gradient(180deg,#eaf5ef,#f7f9f7 45%)}
 .top{display:flex;align-items:center;gap:12px}
 .logoHeader{width:148px;flex:none}
@@ -42,45 +42,48 @@ button{width:100%;padding:14px;border:0;border-radius:14px;background:#12a866;co
 </head>
 <body>
 <div id="splash"><img src="logo.png" alt="RVSK"><p>KEUANGAN BU FITRI</p></div>
-
 <div class="wrap">
   <div class="top">
     <div class="logoHeader"><img src="logo.png" alt="RVSK"></div>
-    <div class="brand">
-      <small>CATATAN KEUANGAN</small>
-      <h1>Halo, Bu Fitri 👋</h1>
-      <p id="tgl"></p>
-    </div>
+    <div class="brand"><small>CATATAN KEUANGAN</small><h1>Halo, Bu Fitri 👋</h1><p id="tgl"></p></div>
   </div>
-
   <div class="card">
-    <small>Total Saldo</small>
-    <h2 id="saldo">Rp0</h2>
+    <small>Total Saldo</small><h2 id="saldo">Rp0</h2>
     <div class="row">
       <div class="mini">⬇ Pemasukan<b id="masuk">Rp0</b></div>
       <div class="mini">⬆ Pengeluaran<b id="keluar">Rp0</b></div>
     </div>
   </div>
-
   <div class="panel">
     <h3>Tambah Transaksi</h3>
-    <select id="jenis">
-      <option value="masuk">Pemasukan</option>
-      <option value="keluar">Pengeluaran</option>
-    </select>
+    <select id="jenis"><option value="masuk">Pemasukan</option><option value="keluar">Pengeluaran</option></select>
     <input id="ket" placeholder="Keterangan, contone: Gaji / Belanja">
     <input id="nominal" type="number" inputmode="numeric" placeholder="Nominal, contone: 50000">
     <button onclick="tambah()">+ Simpan Transaksi</button>
   </div>
-
-  <div class="panel">
-    <h3>Riwayat Transaksi</h3>
-    <div id="list"></div>
-  </div>
+  <div class="panel"><h3>Riwayat Transaksi</h3><div id="list"></div></div>
 </div>
-
 <script>
-setTimeout(()=>document.getElementById('splash').classList.add('ilang'),1600);
 document.getElementById('tgl').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 let data=JSON.parse(localStorage.getItem('keuanganBuFitri')||'[]');
-const
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+function render(){
+  let masuk=0,keluar=0,html='';
+  data.forEach((d,i)=>{
+    if(d.jenis==='masuk')masuk+=d.nominal;else keluar+=d.nominal;
+    html+=`<div class="item"><div><b>${d.ket}</b><br><small>${d.tanggal}</small></div><div style="display:flex;align-items:center"><span class="${d.jenis==='masuk'?'plus':'minus'}">${d.jenis==='masuk'?'+':'-'} ${rp(d.nominal)}</span><button class="del" onclick="hapus(${i})">🗑</button></div></div>`;
+  });
+  document.getElementById('saldo').textContent=rp(masuk-keluar);
+  document.getElementById('masuk').textContent=rp(masuk);
+  document.getElementById('keluar').textContent=rp(keluar);
+  document.getElementById('list').innerHTML=html||'<div class="kosong">Durung ono transaksi</div>';
+  localStorage.setItem('keuanganBuFitri',JSON.stringify(data));
+}
+function tambah(){
+  const ket=document.getElementById('ket').value.trim();
+  const nominal=Number(document.getElementById('nominal').value);
+  if(!ket||!nominal)return alert('Keterangan karo nominal e diisi sek kang');
+  data.unshift({jenis:document.getElementById('jenis').value,ket,nominal,tanggal:new Date().toLocaleDateString('id-ID')});
+  document.getElementById('ket').value='';document.getElementById('nominal').value='';render();
+}
+function hapus(i){if(confirm('Busak transaksi
