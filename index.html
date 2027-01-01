@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keuangan Bu Fitri</title>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#f4f7f5;padding:16px 16px 90px;color:#222}
+*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#f4f7f5;padding:16px;color:#222}
 .logo{display:block;margin:0 0 2px 0;width:190px;filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply}
 .project{font-weight:900;letter-spacing:5px;font-size:15px;margin:0 0 10px 2px;color:#111}
 h1{color:#0a7a4b;margin:0;font-size:28px}.sub{color:#777;margin:4px 0 16px}
@@ -13,10 +13,9 @@ h1{color:#0a7a4b;margin:0;font-size:28px}.sub{color:#777;margin:4px 0 16px}
 .card small{color:#888}.card b{display:block;font-size:20px;margin-top:4px}
 .merah{color:#d33}.ijo{color:#0a7a4b}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;text-align:center;margin-top:14px}
-.ikon{width:74px;height:74px;margin:auto;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff}
+.ikon{width:74px;height:74px;margin:auto;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;box-shadow:0 3px 8px #0002}
 .kat{cursor:pointer;font-size:14px}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:14px 0;border-top:1px solid #ddd;font-size:13px}
-nav b{color:#0a7a4b}button{background:#0a7a4b;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px}
+button{background:#0a7a4b;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px}
 input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-radius:10px;font-size:16px}
 .tx{background:#fff;border-radius:12px;padding:12px;margin-top:10px;display:flex;justify-content:space-between}
 .bulan{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 8px #0001;cursor:pointer}
@@ -40,10 +39,10 @@ input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-rad
 <h3>Total Pengeluaran per Kategori Bulan Ini</h3>
 <div class="row" id="totalKat"></div>
 <h2>Kategori</h2><div class="grid" id="grid"></div>
-<p style="color:#888">Pencet kategori ne kanggo nambah pengeluaran. Pencet Rekap Bulanan kanggo ndelok rekap Januari-Desember.</p>
+<p style="color:#888">Pencet kategori ne kanggo nambah pengeluaran.</p>
 <button onclick="tambahMasuk()">+ Tambah Pemasukan</button>
 </div>
-<div id="transaksi" style="display:none"><h2>Transaksi Bulan Ini</h2><div id="list"></div></div>
+<div id="transaksi" style="display:none"><button onclick="tab('beranda')">◀ Bali</button><h2>Transaksi Bulan Ini</h2><div id="list"></div></div>
 <div id="rekap" style="display:none">
 <button onclick="tab('beranda')">◀ Bali</button>
 <h2>Rekap Bulanan</h2>
@@ -51,12 +50,12 @@ input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-rad
 <div class="row" id="kotakBulan"></div>
 <div id="detailBulan"></div>
 </div>
-<div id="pengaturan" style="display:none"><h2>Pengaturan</h2>
+<div id="pengaturan" style="display:none"><button onclick="tab('beranda')">◀ Bali</button><h2>Pengaturan</h2>
 <label>Jeneng Aplikasi</label><input id="namaApp">
 <button onclick="simpanNama()">Simpan</button></div>
-<nav><b onclick="tab('beranda')">Beranda</b><span onclick="tab('transaksi')">Transaksi</span><span onclick="tab('rekap')">Rekap</span><span onclick="tab('pengaturan')">Pengaturan</span></nav>
 <script>
 const KAT=[["Belanja Dapur","🛒","#12a866"],["Listrik","⚡","#f5a623"],["Transport","🚌","#2f6fed"],["Anak Sekolah","🎓","#f2762e"],["Bensin","⛽","#4aa3df"],["Rokok","🚬","#555"],["Jajan Anak","🍭","#e75480"],["Liane","•••","#b39ddb"]];
+const MENU=[["Beranda","🏠","#0a7a4b","beranda"],["Transaksi","🧾","#00897b","transaksi"],["Rekap Bulanan","📊","#3949ab","rekap"],["Pengaturan","⚙️","#607d8b","pengaturan"]];
 const BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 let data=JSON.parse(localStorage.getItem("keuangan")||"[]");
 let nama=localStorage.getItem("namaApp")||"Keuangan Bu Fitri";
@@ -80,7 +79,7 @@ function render(){
   let t=bl.filter(d=>d.kategori==k[0]).reduce((a,d)=>a+d.nominal,0);
   return `<div class="card"><small>${k[1]} Pengeluaran ${k[0]} Bulan Ini</small><b class="merah">${rp(t)}</b></div>`}).join("");
  grid.innerHTML=KAT.map(k=>`<div class="kat" onclick="tambah('${k[0]}')"><div class="ikon" style="background:${k[2]}">${k[1]}</div>${k[0]}</div>`).join("")
-  +`<div class="kat" onclick="tab('rekap')"><div class="ikon" style="background:#0a7a4b">📊</div><b>Rekap Bulanan</b></div>`;
+  +MENU.map(m=>`<div class="kat" onclick="tab('${m[3]}')"><div class="ikon" style="background:${m[2]}">${m[1]}</div><b>${m[0]}</b></div>`).join("");
  list.innerHTML=bl.slice().reverse().map(d=>`<div class="tx"><span>${d.kategori}<br><small>${d.ket||""} ${new Date(d.tgl).toLocaleDateString("id-ID")}</small></span><b class="${d.jenis=="masuk"?"ijo":"merah"}">${d.jenis=="masuk"?"+":"-"}${rp(d.nominal)}</b></div>`).join("")||"Durung ono transaksi";
  renderRekap();
 }
